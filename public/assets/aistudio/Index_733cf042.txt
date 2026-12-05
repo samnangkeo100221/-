@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leader-line/1.0.7/leader-line.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Khmer 1</title>
+<style>
+:root {
+  --primary: #6366f1; --primary-hover: #4f46e5; --primary-light: #e0e7ff;    
+  --success: #10b981; --success-light: #d1fae5; --error: #ef4444; --error-light: #fee2e2;      
+  --bg-main: #f8fafc; --card-bg: #ffffff; --text-main: #0f172a; --text-muted: #64748b;     
+  --border-color: #cbd5e1; --radius: 24px; --radius-sm: 14px;           
+  --shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.15), 0 8px 10px -6px rgba(99, 102, 241, 0.1); 
+}
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { width: 100%; scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0; padding: 0; padding-top: 60px; width: 100%; min-height: 100vh; overflow-x: hidden;
+  font-family: 'Kantumruy Pro', 'Inter', Arial, sans-serif;
+  font-size: 26px !important; line-height: 1.5 !important; font-weight: 500; color: var(--text-main);
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); background-attachment: fixed; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+.exam-panel { width: 100%; padding: 3rem 1rem 2rem 1rem; overflow-x: hidden; overflow-y: auto; }
+.container { width: 100% !important; max-width: 1200px !important; margin: 0 auto !important; border-radius: 0 !important; box-sizing: border-box; }
+.timer {
+  position: fixed; top: 0; left: 0; width: 100% !important; z-index: 1000; padding: 0.75rem; text-align: center; font-size: 26px !important; font-weight: 700; color: var(--primary-hover);
+  background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.3); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); box-sizing: border-box;
+}
+.modern-card {
+  background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px); border-radius: 20px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12); border: 1px solid rgba(255, 255, 255, 0.8); animation: fadeIn 0.6s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.modern-card-title { margin-top: 0; color: var(--primary-hover); font-size: 1.8rem; border-bottom: 2px solid var(--primary-light); padding-bottom: 0.75rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 768px) { .grid-2-col { grid-template-columns: 1fr; gap: 1rem; } .modern-card { padding: 1.5rem; } }
+.form-group { margin-bottom: 0; }
+label { display: flex; align-items: center; gap: 8px; margin-bottom: 0.5rem; color: #334155; font-size: 24px !important; font-weight: 700 !important; }
+select, input[type="text"], input[type="password"], textarea { width: 100%; max-width: 100% !important; min-height: 3.8rem; padding: 0.75rem 1.25rem; border: 2px solid var(--border-color); border-radius: 14px; font-size: 26px !important; font-weight: 600 !important; box-sizing: border-box !important; background-color: #f8fafc; transition: all 0.3s ease; color: var(--text-main); }
+select:hover, input[type="text"]:hover, input[type="password"]:hover, textarea:hover { border-color: #a5b4fc !important; background-color: #ffffff; }
+select:focus, input[type="text"]:focus, input[type="password"]:focus, textarea:focus { background-color: #ffffff !important; border-color: var(--primary) !important; outline: none; box-shadow: 0 0 0 4px var(--primary-light); }
+button, .primary-btn, .submit-btn { width: 100%; border: none; border-radius: 14px; cursor: pointer; font-size: 28px !important; min-height: 70px !important; padding: 15px 30px !important; font-weight: 700 !important; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important; color: #ffffff !important; touch-action: manipulation; transition: all 0.3s ease; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3); pointer-events: auto !important; }
+button:hover, .primary-btn:hover, .submit-btn:hover { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important; transform: translateY(-3px); box-shadow: 0 12px 25px rgba(99, 102, 241, 0.45) !important; }
+
+#mediaContainer { padding: 0; overflow: hidden; background: #ffffff; border: 1px solid #e2e8f0; }
+.media-header { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%); color: white; padding: 1.25rem 1.75rem; font-size: 1.5rem; font-weight: bold; display: flex; align-items: center; gap: 12px; }
+.media-body { padding: 2rem; }
+
+/* ផ្ទាំងវីដេអូ៖ កែសម្រួលឱ្យបង្ហាញពេញទទឹង និងតម្រៀបពីលើចុះក្រោមជានិច្ច */
+.video-grid-container { 
+  display: flex; 
+  flex-direction: column; /* តម្រៀបពីលើចុះក្រោម */
+  gap: 1.5rem; 
+  margin-bottom: 2rem; 
+  width: 100%;
+}
+
+.video-responsive-wrapper { 
+  background: #f8fafc; 
+  border: 1px solid #e2e8f0; 
+  border-radius: 16px; 
+  padding: 1rem; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  width: 100%; /* ពេញទទឹងផ្ទាំង */
+}
+
+.video-title-label { 
+  font-size: 20px; 
+  font-weight: 700; 
+  color: var(--primary-hover); 
+  margin-bottom: 0.75rem; 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+}
+
+.video-responsive-container { 
+  position: relative; 
+  width: 100%; 
+  padding-bottom: 56.25%; /* សមាមាត្រវីដេអូ YouTube 16:9 */
+  height: 0; 
+  overflow: hidden; 
+  background: #000; 
+  border-radius: 12px; 
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15); 
+}
+
+.video-responsive-container iframe { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  border: none; 
+}
+
+.lsn-section { margin-top: 1.75rem; padding: 1.75rem; background: #ffffff; border-left: 6px solid var(--primary); border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; }
+.lsn-section h3 { margin-top: 0; color: var(--primary-hover); font-size: 1.4rem; border-bottom: 2px dashed var(--border-color); padding-bottom: 0.75rem; margin-bottom: 1rem; font-weight: 700; display: flex; align-items: center; gap: 10px;}
+.lsn-section div.lsn-content-inner { font-size: 24px !important; line-height: 1.7; color: var(--text-main); }
+.lsn-section.formula-section { border-left-color: #f59e0b; background: #fffbeb; }
+.lsn-section.formula-section h3 { color: #d97706; }
+.lsn-section.error-section { border-left-color: var(--error); background: #fef2f2; }
+.lsn-section.error-section h3 { color: var(--error); }
+.lsn-section.example-section { border-left-color: #10b981; background: #ecfdf5; }
+.lsn-section.example-section h3 { color: #059669; }
+
+.question-section { margin: 1.5rem 0; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); overflow: hidden; }
+.question-section-header { display: flex; align-items: center; gap: 0.75rem; padding: 1.25rem 1.5rem; color: #ffffff; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important; }
+.question-section-header h3 { margin: 0; font-size: 26px !important; font-weight: 700; }
+.section-description { margin: 0; padding: 1rem 1.5rem; color: var(--text-muted); background: var(--bg-main); border-bottom: 1px solid var(--border-color); font-size: 22px !important; }
+.question-section-body { padding: 1.5rem; }
+.question-card { margin-top: 1.25rem; padding: 1.5rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-sm); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.question-card:hover { box-shadow: var(--shadow); }
+.question-title-text { font-size: 24px !important; color: var(--primary-hover); margin-bottom: 12px; font-weight: 700; }
+.question-text { margin-bottom: 1rem; font-size: 26px !important; line-height: 1.6 !important; font-weight: 700 !important; color: var(--text-main); }
+.question-number { display: inline-flex; align-items: center; justify-content: center; min-width: 2.5rem !important; height: 2.5rem !important; margin-right: 0.75rem; color: var(--primary-hover); background: var(--primary-light); border-radius: 10px; font-size: 24px !important; font-weight: 800 !important; }
+.question-image { display: block; width: 100%; max-width: 100%; height: auto; margin: 1rem auto; object-fit: contain; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: #fff; padding: 0.5rem; }
+.hidden { display: none !important; }
+.result-box { padding: 2.5rem; margin-bottom: 2rem; text-align: center; background: #ffffff; border-top: 6px solid var(--success); border-radius: var(--radius); box-shadow: var(--shadow); }
+.result-box h2 { color: var(--success); font-size: 2.5rem; margin-bottom: 0.5rem; }
+.matching-container { display: block; width: 100%; margin-top: 1rem; }
+.matching-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; width: 100%; }
+.left-column, .right-column { display: flex; flex-direction: column; gap: 0.75rem; }
+.match-item { display: flex; align-items: center; min-height: 3.8rem; padding: 0.75rem 1.25rem; background: #ffffff; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; user-select: none; font-size: 26px !important; font-weight: 700 !important; word-break: break-word; transition: all 0.2s ease; }
+.match-item:hover { border-color: var(--primary); background: var(--primary-light); }
+.match-item.selected { background: var(--primary-light) !important; border: 2px solid var(--primary) !important; transform: scale(1.02); }
+.match-item.paired { background: var(--success-light) !important; border: 2px solid var(--success) !important; }
+.option { display: flex; align-items: center; min-height: 3.8rem; padding: 0.75rem 1.25rem; margin: 0.75rem 0; cursor: pointer; background: #ffffff; border: 2px solid var(--border-color); border-radius: var(--radius-sm); font-size: 26px !important; font-weight: 600 !important; transition: all 0.2s ease; }
+.option:hover { border-color: var(--primary-hover); background: var(--primary-light); }
+.option input[type="radio"], .option input[type="checkbox"] { width: 1.5rem !important; height: 1.5rem !important; margin-right: 1rem; accent-color: var(--primary); }
+input.fill-input { display: inline-block !important; width: auto !important; min-width: 90px !important; min-height: 3.2rem !important; padding: 0.25rem 0.75rem !important; margin: 0.25rem !important; background-color: #ffffff !important; border: 2px solid var(--primary) !important; border-radius: 10px !important; font-size: 26px !important; font-weight: bold !important; text-align: center; color: var(--primary-hover); }
+.drop-zone { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; min-height: 5.5rem; padding: 1.25rem; background: var(--primary-light) !important; border: 2px dashed var(--primary) !important; border-radius: var(--radius-sm); }
+.dragdrop-container { width: 100%; min-height: 10rem; padding: 1.5rem; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius); }
+.word-bank { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; min-height: 5.5rem; padding: 1.25rem; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
+.draggable-word { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1.2rem; color: #ffffff; background: var(--primary); border-radius: 12px; cursor: pointer; user-select: none; font-size: 26px !important; font-weight: 700; transition: all 0.2s ease; box-shadow: 0 4px 8px rgba(99, 102, 241, 0.25); }
+.draggable-word:hover { background-color: var(--primary-hover) !important; transform: translateY(-3px) scale(1.05); }
+.tts-btn { display: inline-flex; align-items: center; gap: 0.5rem; width: auto; min-height: 2.8rem; margin-bottom: 0.75rem; padding: 0.5rem 1.25rem; color: var(--primary-hover); background: var(--primary-light); border-radius: 10px; font-size: 22px !important; font-weight: 700 !important; box-shadow: none !important; }
+.tts-btn:hover { background: #c7d2fe !important; color: #3730a3 !important; }
+.tts-loading { opacity: 0.75; cursor: wait !important; }
+</style>
+</head>
+<body>
+<div class="exam-panel" id="examPanel">
+  <div class="timer" id="timer">60:00</div>
+  <div class="container">
+    <div id="loginSection">
+      <div class="modern-card" style="text-align: center; padding: 2rem;">
+        <img src="https://yt3.googleusercontent.com/ZNENHYIWNVvXAfsufEnWsPKya6dnEHIn3Lt_gSIC5m6QIh-5PGragQvgAeCHSwi-3czWROoBKA=s900-c-k-c0x00ffffff-no-rj" alt="Logo" style="width: 300px; height: 300px; object-fit: contain; margin-bottom: 12px; filter: drop-shadow(0px 8px 16px rgba(0,0,0,0.15));">
+        <h1 style="color: var(--primary-hover); margin: 0; font-size: 2.4rem; font-weight: 700;">Core English</h1>
+        <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 1.3rem; font-weight: 600;">រៀបចំដោយលោកគ្រូ កែវ សំណាង</p>
+      </div>
+      
+      <div class="modern-card">
+        <h2 class="modern-card-title">📚 ជ្រើសរើសមេរៀន</h2>
+        <div class="grid-2-col">
+          <div class="form-group"><label>📖 Lesson</label><select id="lessonSelect"><option value="">ជ្រើសរើស Lesson...</option></select></div>
+          <div class="form-group"><label>⭐ Level</label><select id="levelSelect"><option value="">ជ្រើសរើស Level...</option></select></div>
+        </div>
+      </div>
+
+      <!-- +++ ផ្ទាំងបង្ហាញមេរៀន និងវីដេអូ YouTube ទាំងពីរ +++ -->
+      <div id="mediaContainer" class="modern-card" style="display: none;">
+        <div class="media-header"><span>🎬</span> មេរៀន និង វីដេអូពន្យល់</div>
+        <div class="media-body">
+          <!-- វីដេអូ YouTube ទាំងពីរដាក់ទន្ទឹមគ្នា -->
+          <div id="videoGridContainer" class="video-grid-container">
+            <div id="videoWrapper1" class="video-responsive-wrapper" style="display: none;">
+              <div class="video-title-label"><i class="fa-brands fa-youtube" style="color:#ef4444;"></i> វីដេអូទី១</div>
+              <div class="video-responsive-container">
+                <iframe id="lessonVideo1" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div id="videoWrapper2" class="video-responsive-wrapper" style="display: none;">
+              <div class="video-title-label"><i class="fa-brands fa-youtube" style="color:#3b82f6;"></i> វីដេអូទី២</div>
+              <div class="video-responsive-container">
+                <iframe id="lessonVideo2" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+
+          <div id="lessonDataContainer" style="display: none;">
+            <h2 id="lsnTitle" style="color: var(--primary-hover); text-align: center; margin-top: 0; margin-bottom: 1.5rem; font-size: 2rem; font-weight: 700;"></h2>
+            <div id="lsnObjContainer" class="lsn-section"><h3>🎯 វត្ថុបំណង</h3><div id="lsnObj" class="lsn-content-inner"></div></div>
+            <div id="lsnContentContainer" class="lsn-section"><h3>📖 ខ្លឹមសារមេរៀន / ទ្រឹស្តី</h3><div id="lsnContent" class="lsn-content-inner"></div></div>
+            <div id="lsnFormulaContainer" class="lsn-section formula-section"><h3>📐 សង្ខេបរូបមន្ត</h3><div id="lsnFormula" class="lsn-content-inner"></div></div>
+            <div id="lsnExamplesContainer" class="lsn-section example-section"><h3>💡 ឧទាហរណ៍ និងដំណោះស្រាយ</h3><div id="lsnExamples" class="lsn-content-inner"></div></div>
+            <div id="lsnNotesContainer" class="lsn-section"><h3>📌 ចំណាំ</h3><div id="lsnNotes" class="lsn-content-inner"></div></div>
+            <div id="lsnErrorsContainer" class="lsn-section error-section"><h3>⚠️ កំហុសឧស្សាហ៍ជួប និងការកែតម្រូវ</h3><div id="lsnErrors" class="lsn-content-inner"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modern-card">
+        <h2 class="modern-card-title">🔐 បំពេញព័ត៌មានដើម្បីប្រឡង</h2>
+        <div class="grid-2-col">
+          <div class="form-group"><label>👤 ឈ្មោះសិស្ស</label><select id="studentSelect"><option value="">កំពុង Load...</option></select></div>
+          <div class="form-group"><label>🔑 លេខសម្ងាត់</label><input type="password" id="passwordInput" placeholder="បញ្ចូលលេខសម្ងាត់..."></div>
+        </div>
+        <div id="loginMessage" style="margin-top:20px; margin-bottom:15px; text-align:center; font-size: 1.2rem; min-height: 25px;"></div>
+        <button class="primary-btn submit-btn" onclick="loginAndStart()" style="margin-top: 10px; font-size: 1.8rem !important; display: flex; align-items: center; justify-content: center; gap: 10px;"><span>ចូលប្រឡង</span> <span style="font-size: 1.5rem;">ᯓ➤</span></button>
+      </div>
+    </div>
+
+    <div id="examSection" class="hidden">
+      <h2 id="examTitle" style="text-align:center; font-size: 1.8rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.2); margin-bottom: 1.5rem; font-weight: 700;"></h2>
+      <div id="questionsContainer"></div>
+      <button class="submit-btn" onclick="submitExam()">បញ្ជូនចម្លើយ</button>
+      <div style="margin-top: 20px; text-align: center;"><button type="button" onclick="resetExamAndLogin()" style="background-color: #64748b; color: white;">🔄 ធ្វើសារឡើងវិញ (ត្រលប់ទៅ Login)</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+window.onload = function() {
+  loadStudents(); loadLessons(); attachSoundEffects(); 
+  document.getElementById("levelSelect").addEventListener("change", function() {
+    const lesson = document.getElementById("lessonSelect").value.trim(); const level = this.value.trim();
+    const mediaContainer = document.getElementById("mediaContainer"); 
+    const videoWrapper1 = document.getElementById("videoWrapper1");
+    const videoWrapper2 = document.getElementById("videoWrapper2");
+    const lessonVideo1 = document.getElementById("lessonVideo1"); 
+    const lessonVideo2 = document.getElementById("lessonVideo2"); 
+    const lessonDataContainer = document.getElementById("lessonDataContainer");
+
+    if (lesson && level) {
+      google.script.run.withSuccessHandler(function(details) {
+          let hasMedia = false;
+          
+          // កែសម្រួលទាញយកវីដេអូ YouTube ទី១
+          if (details.videoLink) {
+            let videoId1 = extractYoutubeId(details.videoLink);
+            if (videoId1) { lessonVideo1.src = "https://www.youtube.com/embed/" + videoId1 + "?autoplay=0&rel=0"; videoWrapper1.style.display = "block"; hasMedia = true; } 
+            else { lessonVideo1.src = ""; videoWrapper1.style.display = "none"; }
+          } else { lessonVideo1.src = ""; videoWrapper1.style.display = "none"; }
+
+          // កែសម្រួលទាញយកវីដេអូ YouTube ទី២
+          if (details.videoLink2) {
+            let videoId2 = extractYoutubeId(details.videoLink2);
+            if (videoId2) { lessonVideo2.src = "https://www.youtube.com/embed/" + videoId2 + "?autoplay=0&rel=0"; videoWrapper2.style.display = "block"; hasMedia = true; } 
+            else { lessonVideo2.src = ""; videoWrapper2.style.display = "none"; }
+          } else { lessonVideo2.src = ""; videoWrapper2.style.display = "none"; }
+
+          if (details.lessonData) {
+            const d = details.lessonData; let hasText = false;
+            const setupSection = (containerId, textId, rawText) => {
+              const container = document.getElementById(containerId); const textEl = document.getElementById(textId);
+              if (rawText && rawText.trim() !== "") {
+                let formattedText = rawText.replace(/\n/g, '<br>\n'); 
+                textEl.innerHTML = marked.parse(formattedText); container.style.display = "block"; hasText = true;
+              } else { container.style.display = "none"; }
+            };
+            document.getElementById("lsnTitle").innerText = d.title ? d.title : (lesson + " - " + level);
+            setupSection("lsnObjContainer", "lsnObj", d.objectives); setupSection("lsnContentContainer", "lsnContent", d.content);
+            setupSection("lsnFormulaContainer", "lsnFormula", d.formula_summary); setupSection("lsnExamplesContainer", "lsnExamples", d.examples);
+            setupSection("lsnNotesContainer", "lsnNotes", d.notes); setupSection("lsnErrorsContainer", "lsnErrors", d.common_errors);
+            
+            if (hasText || d.title) {
+              lessonDataContainer.style.display = "block"; hasMedia = true;
+              if (window.MathJax) MathJax.typesetPromise([lessonDataContainer]).catch(function (err) { console.log('MathJax error: ', err.message); });
+            } else { lessonDataContainer.style.display = "none"; }
+          } else { lessonDataContainer.style.display = "none"; }
+          mediaContainer.style.display = hasMedia ? "block" : "none";
+        }).withFailureHandler(function(err) { mediaContainer.style.display = "none"; }).getLessonDetails(lesson, level);
+    } else { 
+      mediaContainer.style.display = "none"; 
+      videoWrapper1.style.display = "none"; lessonVideo1.src = ""; 
+      videoWrapper2.style.display = "none"; lessonVideo2.src = ""; 
+      lessonDataContainer.style.display = "none"; 
+    }
+  });
+};
+
+function extractYoutubeId(url) {
+  if (!url) return "";
+  if (url.includes("youtu.be/")) return url.split("youtu.be/")[1].split("?")[0];
+  else if (url.includes("youtube.com/watch")) return new URLSearchParams(new URL(url).search).get("v");
+  else if (url.includes("youtube.com/embed/")) return url.split("youtube.com/embed/")[1].split("?")[0];
+  return url.trim(); // បើដាក់ ID សុទ្ធ
+}
+
+function showLoginMessage(message, isError = false) { const msgDiv = document.getElementById("loginMessage"); if (msgDiv) { msgDiv.innerText = message; msgDiv.style.color = isError ? "red" : "green"; } }
+function normalizeAnswer(value) { return String(value || "").trim().toLowerCase().replace(/\s+/g, ""); }
+function shuffleArray(array) { for (let i = array.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [array[i], array[j]] = [array[j], array[i]]; } return array; }
+function normalizeQuestionData(q, index) {
+  const rawId = q.id || q.ID || q.Id || ("q_" + index);
+  return { id: String(rawId) + "_" + index, type: String(q.type || q.Type || "").trim().toUpperCase().replace(/-/g, "_"), sectionTitle: q.Category || q.category || q.SectionTitle || q.sectionTitle || "", points: Number(q.points || q.Points) || 1, title: q.QuestionTitle || q.questionTitle || "", text: q.QuestionText || q.questionText || "", mediaURL: q.MediaURL || q.mediaURL || q.mediaUrl || "", speechText: q.SpeechText || q.speechText || "", options: q.Options || q.options || "", correctAnswer: q.CorrectAnswer || q.correctAnswer || "", dataExtra: q.DataExtra || q.dataExtra || "", language: q.Language || q.language || "", audioLanguage: q.AudioLanguage || q.audioLanguage || "" };
+}
+
+let currentStudent = ""; let selectedLesson = ""; let selectedLevel = ""; let questions = [];
+let examDuration = 3600; let timerInterval = null; let examSubmitted = false; let selectedMatchLeft = null;
+window.matchingLines = {}; window.matchingAnswers = {}; window.matchingOriginalMaps = {};
+
+function loadStudents() {
+  const select = document.getElementById("studentSelect"); if (!select) return;
+  google.script.run.withSuccessHandler(function (response) {
+      select.innerHTML = '<option value="">-- ជ្រើសរើសឈ្មោះសិស្ស --</option>'; let list = Array.isArray(response) ? response : (response && Array.isArray(response.data) ? response.data : []);
+      if (list.length === 0) { showLoginMessage("ពុំមានទិន្នន័យសិស្សឡើយ", true); return; }
+      list.forEach(function (student) { let studentName = typeof student === "object" ? (student.name || student.studentName || student[0] || "") : String(student || "").trim(); if (studentName) { const option = document.createElement("option"); option.value = studentName; option.textContent = studentName; select.appendChild(option); } });
+    }).withFailureHandler(function (error) { select.innerHTML = '<option value="">-- បរាជ័យក្នុងការ Load --</option>'; showLoginMessage("មិនអាច Load ឈ្មោះសិស្សបានទេ", true); }).getStudentList();
+}
+
+function loadLessons() {
+  google.script.run.withSuccessHandler(function (lessons) {
+      const select = document.getElementById("lessonSelect"); select.innerHTML = '<option value="">-- ជ្រើសរើស Lesson --</option>';
+      (lessons || []).forEach(function (lesson) { const option = document.createElement("option"); option.value = lesson; option.textContent = lesson; select.appendChild(option); });
+      select.onchange = function () {
+        const selectedLessonVal = this.value.trim(); const levelSelect = document.getElementById("levelSelect"); levelSelect.innerHTML = '<option value="">-- ជ្រើសរើស Level --</option>';
+        document.getElementById("mediaContainer").style.display = "none"; 
+        document.getElementById("videoWrapper1").style.display = "none"; document.getElementById("lessonVideo1").src = "";
+        document.getElementById("videoWrapper2").style.display = "none"; document.getElementById("lessonVideo2").src = "";
+        document.getElementById("lessonDataContainer").style.display = "none";
+        if (!selectedLessonVal) return; levelSelect.innerHTML = '<option value="">កំពុង Load Level...</option>';
+        google.script.run.withSuccessHandler(function (levels) { levelSelect.innerHTML = '<option value="">-- ជ្រើសរើស Level --</option>'; (levels || []).forEach(function (level) { const option = document.createElement("option"); option.value = level; option.textContent = level; levelSelect.appendChild(option); }); }).getLevels(selectedLessonVal);
+      };
+    }).getLessons();
+}
+
+function loginAndStart() {
+  examSubmitted = false; window.matchingLines = {}; window.matchingAnswers = {}; window.matchingOriginalMaps = {}; selectedMatchLeft = null;
+  const studentName = document.getElementById("studentSelect").value.trim(); const password = document.getElementById("passwordInput").value.trim();
+  const lesson = document.getElementById("lessonSelect").value.trim(); const level = document.getElementById("levelSelect").value.trim();
+  if (!studentName || !password || !lesson || !level) { showLoginMessage("សូមបំពេញព័ត៌មានឱ្យបានគ្រប់គ្រាន់", true); return; }
+  showLoginMessage("កំពុងផ្ទៀងផ្ទាត់...");
+  google.script.run.withSuccessHandler(function (result) {
+      if (!result || result.success !== true) { showLoginMessage(result && result.message ? result.message : "Login Failed", true); return; }
+      currentStudent = result.studentName; selectedLesson = lesson; selectedLevel = level;
+      examDuration = (Number(result.duration) || 60) * 60; loadQuestions();
+    }).withFailureHandler(function () { showLoginMessage("មានបញ្ហាក្នុងការផ្ទៀងផ្ទាត់", true); }).loginStudent(studentName, password, lesson, level); 
+}
+
+function loadQuestions() {
+  showLoginMessage("Loading the question...");
+  const lessonVideo1 = document.getElementById("lessonVideo1"); if(lessonVideo1) lessonVideo1.src = "";
+  const lessonVideo2 = document.getElementById("lessonVideo2"); if(lessonVideo2) lessonVideo2.src = "";
+  google.script.run.withSuccessHandler(function (data) {
+      let rawQuestions = data || []; if (rawQuestions.length === 0) { showLoginMessage("Can not find the question", true); return; }
+      questions = rawQuestions.map((q, idx) => normalizeQuestionData(q, idx));
+      document.getElementById("loginSection").classList.add("hidden"); document.getElementById("examSection").classList.remove("hidden");
+      document.getElementById("examTitle").textContent = selectedLesson + " - " + selectedLevel; renderQuestions(); startTimer();
+    }).getQuestions(selectedLesson, selectedLevel);
+}
+
+function renderQuestions() {
+  const container = document.getElementById("questionsContainer"); container.innerHTML = "";
+  const sections = {
+    MCQ: { className: "section-mcq-text", icon: "📝", title: "Multiple Choice", description: "Choose the right choice." }, MCQ_TEXT: { className: "section-mcq-text", icon: "📝", title: "Multiple Choice (Text)", description: "Choose the right choice." }, MCQ_IMAGE: { className: "section-mcq-image", icon: "🖼️", title: "Multiple Choice (Image)", description: "Look at the picture and choose the right choice." }, MCQ_AUDIO: { className: "section-mcq-audio", icon: "🎧", title: "Multiple Choice (Audio)", description: "Listen and choose the right choice." }, TRUE_FALSE: { className: "section-truefalse", icon: "⚖️", title: "True / False", description: "Choose True or False." }, FILL: { className: "section-fill", icon: "✏️", title: "Fill in the Blank", description: "Fill in the blank." }, SHORT_ANSWER: { className: "section-short", icon: "📝", title: "Short Answer", description: "Write the answer yourself." }, MATCHING: { className: "section-matching", icon: "🔗", title: "Matching", description: "Matching the left to the right." }, DRAG_DROP: { className: "section-dragdrop", icon: "🖱️", title: "Drag and Drop (Ordering)", description: "Drag and drop to arrange items in correct order." }, DRAG_ANSWER: { className: "section-draganswer", icon: "🖱️", title: "Drag and Drop (Answer Selection)", description: "Drag and drop the correct answer into the box." }, LISTEN: { className: "section-listen-write", icon: "🎧", title: "Listening", description: "Listen and answer." }, LISTENING: { className: "section-listen-write", icon: "🎧", title: "Listening", description: "Listen and answer." }, LISTEN_ANSWER: { className: "section-listen-answer", icon: "🎧", title: "Listening - Answer", description: "Listen and answer the question." }, LISTEN_TRANSLATE: { className: "section-listen-translate", icon: "🎧", title: "Listening - Translate", description: "Listen and translate." }, LISTEN_WRITE: { className: "section-listen-write", icon: "🎧", title: "Listening - Write", description: "Listen and write what you hear." }, READING: { className: "section-reading", icon: "📖", title: "Reading Comprehension", description: "Read the text and choose the correct answer." }
+  };
+  const grouped = {};
+  questions.forEach(function(q) {
+    let type = q.type;
+    if (type === "MCQ_TEXT" || type === "MCQ") type = "MCQ_TEXT"; else if (type === "MCQ_IMAGE") type = "MCQ_IMAGE"; else if (type === "MCQ_AUDIO") type = "MCQ_AUDIO"; else if (type.includes("LISTEN_ANSWER")) type = "LISTEN_ANSWER"; else if (type.includes("LISTEN_TRANSLATE")) type = "LISTEN_TRANSLATE"; else if (type.includes("LISTEN_WRITE") || type === "LISTEN" || type === "LISTENING") type = "LISTEN_WRITE"; else if (type === "DRAG_DROP" || type === "DRAG_ORDER") type = "DRAG_DROP"; else if (type === "DRAG_ANSWER" || type === "DRAG_SELECT" || type.includes("DRAG")) type = "DRAG_ANSWER";
+    let groupKey = q.sectionTitle ? (q.sectionTitle + "___" + type) : type;
+    if (!grouped[groupKey]) grouped[groupKey] = { categoryTitle: q.sectionTitle || "", type: type, list: [] }; grouped[groupKey].list.push(q);
+  });
+
+  Object.keys(grouped).forEach(function(groupKey) {
+    let group = grouped[groupKey]; let list = group.list; if (list.length === 0) return; shuffleArray(list);
+    const sectionType = group.type; const defaultConfig = sections[sectionType] || { className: "", icon: "❓", title: sectionType, description: "" };
+    const displayTitle = group.categoryTitle !== "" ? group.categoryTitle : defaultConfig.title;
+    const section = document.createElement("div"); section.className = "question-section " + defaultConfig.className;
+    section.innerHTML = `<div class="question-section-header"><span class="section-icon">${defaultConfig.icon}</span><h3>${escapeHtml(displayTitle)}</h3></div><div class="section-description">${defaultConfig.description}</div><div class="question-section-body"></div>`;
+    const body = section.querySelector(".question-section-body");
+    list.forEach(function(q, localIndex) {
+      const card = document.createElement("div"); card.className = "question-card"; card.dataset.id = String(q.id);
+      let combinedText = [q.title, q.text].filter(Boolean).join(". ");
+      let langToRead = detectLanguageCode(q.language, combinedText);
+      let speechTarget = q.speechText || q.title || q.text;
+      let audioLang = detectLanguageCode(q.audioLanguage || q.language, speechTarget);
+      let html = '';
+      if (combinedText !== "") {
+        html += `<button type="button" class="tts-btn" data-tts-text="${escapeAttribute(combinedText)}" data-tts-lang="${escapeAttribute(langToRead)}" onclick="speakFromElement(this)">🔊 ចុចស្ដាប់សំណួរ</button>`;
+      }
+      if (q.title !== "") html += `<div class="question-title-text">${escapeHtml(q.title)}</div>`;
+      if (sectionType !== "FILL") { html += `<div class="question-text"><span class="question-number">${localIndex + 1}</span>`; if (q.text !== "") html += ` <span>${escapeHtml(q.text).replace(/\n/g, '<br>')}</span>`; html += `</div>`; }
+      if (q.mediaURL !== "") { if (q.mediaURL.toLowerCase().match(/\.(mp3|wav|ogg)$/) || sectionType.includes("AUDIO") || sectionType.includes("LISTEN")) html += `<audio controls style="margin: 10px 0; max-width: 100%; width: 100%;"><source src="${escapeAttribute(q.mediaURL)}"></audio>`; else html += `<img class="question-image" src="${escapeAttribute(q.mediaURL)}" onerror="this.style.display='none'">`; }
+      if (sectionType.startsWith("LISTEN")) {
+        let instr = sectionType === "LISTEN_TRANSLATE" ? "🎧 Listen and translate:" : sectionType === "LISTEN_ANSWER" ? "🎧 Listen and answer:" : "🎧 Listen and write:";
+        let audioBtnHtml = "";
+        if (q.speechText !== "") {
+          audioBtnHtml = `<button type="button" class="primary-btn" data-tts-text="${escapeAttribute(q.speechText)}" data-tts-lang="${escapeAttribute(audioLang)}" onclick="speakFromElement(this)">🔊 ចុចស្ដាប់</button>`;
+        }
+        html += `<div class="listen-container" style="background:#f9f9f9; padding:10px; border-radius:8px;"><p><strong>${instr}</strong></p>${audioBtnHtml}<input type="text" id="answer_${q.id}" class="fill-input" placeholder="សរសេរចម្លើយ..." style="margin-top:10px;"></div>`;
+      } 
+      else if (sectionType === "MCQ_TEXT" || sectionType === "MCQ_IMAGE" || sectionType === "MCQ_AUDIO" || sectionType === "READING") {
+        if (sectionType === "MCQ_AUDIO" && speechTarget) {
+          html += `<div class="listen-container" style="background:#f9f9f9; padding:10px; border-radius:8px; margin-bottom:10px;"><p style="margin:0 0 5px 0; font-weight:bold; color:#4f46e5;">🎧 ស្ដាប់សំណួរ</p><button type="button" class="primary-btn" data-tts-text="${escapeAttribute(speechTarget)}" data-tts-lang="${escapeAttribute(audioLang)}" onclick="speakFromElement(this)">🔊 ចុចស្ដាប់</button></div>`;
+        }
+        let options = parseOptions(q.options); shuffleArray(options);
+        options.forEach(opt => {
+          let optLang = detectLanguageCode(q.language, opt);
+          html += `<label class="option" data-tts-text="${escapeAttribute(opt)}" data-tts-lang="${escapeAttribute(optLang)}" onclick="speakFromLabel(event, this)"><input type="radio" name="q_${q.id}" value="${escapeAttribute(opt)}"><span>${escapeHtml(opt)}</span></label>`;
+        });
+      }
+      else if (sectionType === "TRUE_FALSE") {
+        let tfOptions = ["TRUE", "FALSE"]; shuffleArray(tfOptions);
+        tfOptions.forEach(opt => {
+          let optLang = detectLanguageCode(q.language, opt);
+          html += `<label class="option" data-tts-text="${escapeAttribute(opt)}" data-tts-lang="${escapeAttribute(optLang)}" onclick="speakFromLabel(event, this)"><input type="radio" name="q_${q.id}" value="${opt}"><span>${opt}</span></label>`;
+        });
+      }
+      else if (sectionType === "FILL") { html += renderFillQuestion(q, localIndex); } 
+      else if (sectionType === "SHORT_ANSWER") { html += `<textarea id="answer_${q.id}" style="width:100%; min-height:80px;"></textarea>`; } 
+      else if (sectionType === "MATCHING") { html += renderMatching(q); } 
+      else if (sectionType === "DRAG_DROP" || sectionType === "DRAG_ANSWER") { html += renderDragDropOrder(q); }
+      card.innerHTML = html; body.appendChild(card);
+    });
+    container.appendChild(section);
+  });
+  attachSoundEffects();
+}
+
+function renderFillQuestion(q, localIndex = 0) {
+  let questionDisplay = escapeHtml(q.text || q.title || ""); const correctParts = String(q.correctAnswer || "").split("|").map(a => a.trim()); let inputIndex = 0;
+  questionDisplay = questionDisplay.replace(/\{\{\s*input(\d*)\s*\}\}/gi, function (match, number) { inputIndex++; const inputNumber = number !== "" ? Number(number) : inputIndex; const targetAnswer = correctParts[inputIndex - 1] || ""; const charLength = Math.max(targetAnswer.length, 5); return `<input class="fill-input" type="text" id="answer_${q.id}_${inputNumber}" data-question-id="${q.id}" data-input-number="${inputNumber}" size="${charLength}" placeholder="..." autocomplete="off">`; });
+  if (inputIndex === 0) questionDisplay += ` <input class="fill-input" type="text" id="answer_${q.id}_1" data-question-id="${q.id}" data-input-number="1" size="10" placeholder="..." autocomplete="off">`;
+  return `<div class="fill-question"><div class="question-text"><span class="question-number">${localIndex + 1}</span> ${questionDisplay}</div></div>`;
+}
+
+function renderMatching(q) {
+  let data; try { data = typeof q.dataExtra === "string" ? JSON.parse(q.dataExtra) : q.dataExtra; } catch (e) { return `<p style="color:red;">Error loading matching data.</p>`; }
+  if (!data || !Array.isArray(data.left) || !Array.isArray(data.right)) return `<p style="color:red;">Invalid data format.</p>`;
+  let originalCorrectMap = {}; try { originalCorrectMap = typeof q.correctAnswer === "string" ? JSON.parse(q.correctAnswer) : q.correctAnswer || {}; } catch (e) { originalCorrectMap = {}; }
+  let rightIndices = data.right.map((_, i) => i); let shuffledRightPairs = rightIndices.map(rIdx => ({ text: data.right[rIdx], originalIndex: rIdx })); shuffleArray(shuffledRightPairs);
+  window.matchingOriginalMaps[q.id] = { originalLeft: data.left, originalRight: data.right, originalCorrectMap: originalCorrectMap, shuffledRightMap: shuffledRightPairs };
+  let html = `<div class="matching-container" id="match_container_${q.id}"><div class="matching-columns"><div class="left-column">`;
+  data.left.forEach(function (leftText, index) {
+    let leftLang = detectLanguageCode(q.language, leftText);
+    html += `<div class="match-item" id="q_${q.id}_L_${index}" data-tts-text="${escapeAttribute(leftText)}" data-tts-lang="${escapeAttribute(leftLang)}" onclick="speakFromElement(this); selectMatchLeft('${q.id}', ${index});"><span class="box-id" style="color:var(--primary); margin-right:6px;">${index + 1}.</span><span>${escapeHtml(leftText)}</span></div>`;
+  });
+  html += `</div><div class="right-column">`;
+  shuffledRightPairs.forEach(function (item, index) {
+    let rightLang = detectLanguageCode(q.language, item.text);
+    html += `<div class="match-item" id="q_${q.id}_R_${index}" data-original-right="${item.originalIndex}" data-tts-text="${escapeAttribute(item.text)}" data-tts-lang="${escapeAttribute(rightLang)}" onclick="speakFromElement(this); selectMatchRight('${q.id}', ${index});"><span class="box-id" style="color:var(--primary); margin-right:6px;">${String.fromCharCode(65 + index)}.</span><span>${escapeHtml(item.text)}</span></div>`;
+  });
+  html += `</div></div></div>`; return html;
+}
+
+function selectMatchLeft(qId, leftIndex) {
+  const container = document.getElementById(`match_container_${qId}`); const leftEl = document.getElementById(`q_${qId}_L_${leftIndex}`);
+  container.querySelectorAll(".left-column .match-item").forEach(item => item.classList.remove("selected")); selectedMatchLeft = { qId: String(qId), index: leftIndex, element: leftEl }; leftEl.classList.add("selected");
+}
+
+function selectMatchRight(qId, rightIndex) {
+  if (!selectedMatchLeft || String(selectedMatchLeft.qId) !== String(qId)) { alert("សូមចុចលើជម្រើសខាងឆ្វេងសិន!"); return; }
+  const leftEl = selectedMatchLeft.element; const rightEl = document.getElementById(`q_${qId}_R_${rightIndex}`);
+  if (!window.matchingLines[qId]) window.matchingLines[qId] = []; if (!window.matchingAnswers[qId]) window.matchingAnswers[qId] = {};
+  window.matchingLines[qId] = window.matchingLines[qId].filter(item => { if (item.leftEl === leftEl || item.rightEl === rightEl) { if (item.line) item.line.remove(); delete window.matchingAnswers[qId][item.leftIndex]; item.leftEl.classList.remove("paired"); item.rightEl.classList.remove("paired"); item.leftEl.style.removeProperty('border-color'); item.leftEl.style.removeProperty('background-color'); item.rightEl.style.removeProperty('border-color'); item.rightEl.style.removeProperty('background-color'); return false; } return true; });
+  const colorPalette = [ { line: "#3b82f6", bg: "#eff6ff" }, { line: "#ef4444", bg: "#fef2f2" }, { line: "#10b981", bg: "#ecfdf5" }, { line: "#f59e0b", bg: "#fffbeb" }, { line: "#8b5cf6", bg: "#f5f3ff" }, { line: "#ec4899", bg: "#fdf2f8" }, { line: "#06b6d4", bg: "#ecfeff" }, { line: "#84cc16", bg: "#f7fee7" } ];
+  const theme = colorPalette[selectedMatchLeft.index % colorPalette.length];
+  const line = new LeaderLine(leftEl, rightEl, { color: theme.line, size: 3, path: 'fluid', startSocket: 'right', endSocket: 'left', startPlug: 'behind', endPlug: 'arrow1', dropShadow: true, startSocketGravity: 40, endSocketGravity: 40 });
+  window.matchingLines[qId].push({ line, leftEl, rightEl, leftIndex: selectedMatchLeft.index, rightIndex });
+  window.matchingAnswers[qId][selectedMatchLeft.index] = Number(rightEl.getAttribute("data-original-right"));
+  leftEl.classList.remove("selected"); leftEl.classList.add("paired"); rightEl.classList.add("paired");
+  leftEl.style.setProperty('border-color', theme.line, 'important'); leftEl.style.setProperty('background-color', theme.bg, 'important'); rightEl.style.setProperty('border-color', theme.line, 'important'); rightEl.style.setProperty('background-color', theme.bg, 'important'); selectedMatchLeft = null;
+}
+
+function repositionAllMatchingLines() { Object.keys(window.matchingLines || {}).forEach(qId => { window.matchingLines[qId].forEach(item => { if (item.line) item.line.position(); }); }); }
+window.addEventListener("scroll", repositionAllMatchingLines, true); window.addEventListener("resize", repositionAllMatchingLines);
+
+function parseDragWords(q) {
+  let words = [];
+  if (q.dataExtra) { try { let data = typeof q.dataExtra === "string" ? JSON.parse(q.dataExtra) : q.dataExtra; if (data && Array.isArray(data.words)) words = data.words.map(w => String(w)); } catch (err) { try { let match = String(q.dataExtra).match(/\[(.*?)\]/); if (match && match[1]) words = match[1].split(",").map(w => w.trim().replace(/['"]+/g, "")); } catch (e) {} } }
+  if (words.length === 0 && q.options) words = parseOptions(q.options).map(w => String(w).trim()).filter(w => w !== "");
+  if (words.length === 0 && q.correctAnswer) words = String(q.correctAnswer).split(/\s+/).map(w => w.trim()).filter(w => w !== ""); return words;
+}
+
+function renderDragDropOrder(q) {
+  let words = parseDragWords(q); shuffleArray(words);
+  let html = `<div class="dragdrop-container" id="dragdrop_${q.id}"><p style="margin:0 0 10px 0; font-weight:bold; color:#4f46e5;">ចុចលើពាក្យដើម្បីដាក់ចូល ឬដកចេញ៖</p><div class="drop-zone" id="dropzone_${q.id}"></div><div class="word-bank" id="wordbank_${q.id}" style="margin-top:12px;">`;
+  words.forEach((word, idx) => {
+    let wordLang = detectLanguageCode(q.language, word);
+    html += `<div class="draggable-word" id="word_${q.id}_${idx}" data-tts-text="${escapeAttribute(word)}" data-tts-lang="${escapeAttribute(wordLang)}" onclick="speakFromElement(this); toggleWordClick(this, '${q.id}');">${escapeHtml(word)}</div>`;
+  });
+  html += `</div></div>`; return html;
+}
+
+function toggleWordClick(el, qId) {
+  const dropzone = document.getElementById(`dropzone_${qId}`); const wordbank = document.getElementById(`wordbank_${qId}`);
+  if (el.parentElement === dropzone) wordbank.appendChild(el); else dropzone.appendChild(el); repositionAllMatchingLines();
+}
+
+function parseOptions(value) { return String(value || "").split("|").map(o => o.trim()).filter(o => o !== ""); }
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval); updateTimer(examDuration);
+  timerInterval = setInterval(function () { examDuration--; updateTimer(examDuration); if (examDuration <= 0) { clearInterval(timerInterval); alert("ដល់ពេលប្រឡងហើយ!"); submitExam(); } }, 1000);
+}
+function updateTimer(seconds) { document.getElementById("timer").textContent = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0"); }
+
+function getStudentAnswer(q) {
+  const type = q.type;
+  if (type.includes("MCQ") || type === "TRUE_FALSE" || type === "READING") { const selected = document.querySelectorAll(`input[name="q_${q.id}"]:checked`); if (selected.length > 1) { let answers = []; selected.forEach(el => answers.push(el.value)); return JSON.stringify(answers); } return selected.length === 1 ? selected[0].value : ""; }
+  if (type === "FILL") { const inputs = document.querySelectorAll(`.question-card[data-id="${q.id}"] input.fill-input`); if(inputs.length===0) return JSON.stringify([]); const answers = []; inputs.forEach(input => answers.push(input.value.trim())); return JSON.stringify(answers); }
+  if (type === "MATCHING") { const studentMap = window.matchingAnswers[q.id] || {}; let data = { left: [], right: [] }; try { data = typeof q.dataExtra === "string" ? JSON.parse(q.dataExtra) : q.dataExtra; } catch (e) {} const pairs = []; Object.keys(studentMap).forEach(leftIdx => { const rightIdx = studentMap[leftIdx]; if (data.left[leftIdx] !== undefined && data.right[rightIdx] !== undefined) pairs.push({ left: data.left[leftIdx], right: data.right[rightIdx] }); }); return JSON.stringify(pairs); }
+  if (type === "DRAG_DROP" || type === "DRAG_ANSWER" || type.includes("DRAG")) { const dropzone = document.getElementById(`dropzone_${q.id}`); if (!dropzone) return ""; const words = []; dropzone.querySelectorAll(".draggable-word").forEach(w => words.push(w.textContent.trim())); return type === "DRAG_ANSWER" ? JSON.stringify(words) : words.join(" "); }
+  const input = document.getElementById(`answer_${q.id}`); return input ? input.value.trim() : "";
+}
+
+async function submitExam() {
+  if (examSubmitted) return; const submitBtn = document.querySelector(".submit-btn"); if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = "⏳ កំពុងពិនិត្យចម្លើយ... សូមរង់ចាំ!"; }
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  let aiPendingList = []; let evaluatedQuestions = [];
+
+  questions.forEach(function (q) {
+    const type = q.type; const points = q.points; const questionPoints = Number.isFinite(points) && points > 0 ? points : 1; const studentAnswerRaw = getStudentAnswer(q);
+    let qObj = { q: q, type: type, questionPoints: questionPoints, studentAnswerRaw: studentAnswerRaw, questionScore: 0, isCorrect: false, needsAICheck: false, aiEvaluated: false, aiReason: "" };
+    const cleanStudent = normalizeAnswer(studentAnswerRaw);
+    if (cleanStudent === "" || cleanStudent === "[]" || cleanStudent === '["","",""]') { qObj.questionScore = 0; qObj.isCorrect = false; qObj.needsAICheck = false; }
+    else if (type.includes("MCQ") || type === "TRUE_FALSE" || type === "READING") {
+      let correctList = String(q.correctAnswer || "").split("|").map(a => normalizeAnswer(a)).filter(Boolean); let studentList = [];
+      try { studentList = JSON.parse(studentAnswerRaw); if (!Array.isArray(studentList)) studentList = [studentAnswerRaw]; } catch(e) { studentList = [studentAnswerRaw]; }
+      studentList = studentList.map(a => normalizeAnswer(a)).filter(Boolean);
+      if (correctList.length > 1) { let matchCount = studentList.filter(ans => correctList.includes(ans)).length; let incorrectCount = studentList.filter(ans => !correctList.includes(ans)).length; let netMatches = Math.max(0, matchCount - incorrectCount); qObj.questionScore = Math.round(((netMatches / correctList.length) * questionPoints) * 100) / 100; qObj.isCorrect = (matchCount === correctList.length && incorrectCount === 0); } else { if (correctList.includes(cleanStudent)) { qObj.questionScore = questionPoints; qObj.isCorrect = true; } else { qObj.questionScore = 0; qObj.isCorrect = false; } }
+    }
+    else if (type === "FILL") {
+      let userAnswers = []; 
+      try { userAnswers = typeof studentAnswerRaw === "string" ? JSON.parse(studentAnswerRaw) : studentAnswerRaw; } 
+      catch(e) { userAnswers = [studentAnswerRaw]; }
+      if (!Array.isArray(userAnswers)) userAnswers = [userAnswers];
+
+      let rawCorrect = String(q.correctAnswer || "").trim(); 
+      let correctParts = [];
+      
+      if (userAnswers.length > 1) {
+        let blanks = rawCorrect.split("|");
+        correctParts = blanks.map(blank => blank.split("||").map(a => normalizeAnswer(a)));
+      } else {
+        let options = rawCorrect.split(/\|\||\|/);
+        correctParts = [ options.map(a => normalizeAnswer(a)) ];
+      }
+
+      let matchCount = 0; let totalBlanks = Math.max(correctParts.length, userAnswers.length);
+      for (let i = 0; i < correctParts.length; i++) { 
+        let uAns = normalizeAnswer(userAnswers[i] || ""); 
+        if (uAns !== "" && correctParts[i] && correctParts[i].includes(uAns)) { 
+          matchCount++; 
+        } 
+      }
+      
+      if (totalBlanks > 0 && matchCount > 0) { 
+        qObj.questionScore = Math.round(((matchCount / totalBlanks) * questionPoints) * 100) / 100; 
+        qObj.isCorrect = (matchCount === totalBlanks); 
+      } else { 
+        qObj.questionScore = 0; qObj.isCorrect = false; 
+      }
+      if (!qObj.isCorrect) qObj.needsAICheck = true;
+    }
+    else if (type === "MATCHING") {
+      let studentPairs = []; try { studentPairs = JSON.parse(studentAnswerRaw); } catch(e) { studentPairs = []; }
+      let correctMap = {}; try { correctMap = typeof q.correctAnswer === "string" ? JSON.parse(q.correctAnswer) : (q.correctAnswer || {}); } catch(e) { correctMap = {}; }
+      let dataExtra = {}; try { dataExtra = typeof q.dataExtra === "string" ? JSON.parse(q.dataExtra) : (q.dataExtra || {}); } catch(e) { dataExtra = {}; }
+      const leftList = dataExtra.left || []; const rightList = dataExtra.right || []; const totalPairs = Object.keys(correctMap).length; let correctCount = 0;
+      if (Array.isArray(studentPairs) && studentPairs.length > 0 && totalPairs > 0) { studentPairs.forEach(pair => { let sLeft = String(pair.left || "").trim(); let sRight = String(pair.right || "").trim(); Object.keys(correctMap).forEach(cKey => { let cLeftText = String(cKey).trim(); let cRightText = String(correctMap[cKey]).trim(); if (!isNaN(cKey) && leftList[Number(cKey)] !== undefined) { cLeftText = String(leftList[Number(cKey)]).trim(); } if (!isNaN(correctMap[cKey]) && rightList[Number(correctMap[cKey])] !== undefined) { cRightText = String(rightList[Number(correctMap[cKey])]).trim(); } if (cLeftText === sLeft && cRightText === sRight) { correctCount++; } }); }); }
+      if (totalPairs > 0) { qObj.questionScore = Math.round((correctCount * (questionPoints / totalPairs)) * 100) / 100; } qObj.isCorrect = (correctCount === totalPairs && totalPairs > 0);
+    }
+    else if (type === "DRAG_ANSWER") {
+      let studentWords = []; try { studentWords = JSON.parse(studentAnswerRaw); if (!Array.isArray(studentWords)) studentWords = [studentAnswerRaw]; } catch (e) { studentWords = String(studentAnswerRaw || "").trim().split(/\s+/); } studentWords = studentWords.map(w => normalizeAnswer(w)).filter(Boolean);
+      let rawCorrect = String(q.correctAnswer || "").trim(); let targetCombinedStr = normalizeAnswer(rawCorrect); let studentCombinedStr = studentWords.join("");
+      if (studentCombinedStr !== "" && studentCombinedStr === targetCombinedStr) { qObj.questionScore = questionPoints; qObj.isCorrect = true; } else { let correctWords = []; if (rawCorrect.includes("|")) { correctWords = rawCorrect.split("|").map(w => normalizeAnswer(w)).filter(Boolean); } else { correctWords = rawCorrect.split(/\s+/).map(w => normalizeAnswer(w)).filter(Boolean); } const totalRequired = correctWords.length; let matchedCount = 0; let tempCorrect = [...correctWords]; studentWords.forEach(sw => { const foundIdx = tempCorrect.indexOf(sw); if (foundIdx !== -1) { matchedCount++; tempCorrect.splice(foundIdx, 1); } }); let extraWrong = Math.max(0, studentWords.length - totalRequired); let netCorrect = Math.max(0, matchedCount - extraWrong); if (totalRequired > 0 && netCorrect > 0) { qObj.questionScore = Math.round(((netCorrect / totalRequired) * questionPoints) * 100) / 100; qObj.isCorrect = (matchedCount === totalRequired && studentWords.length === totalRequired); } else { qObj.questionScore = 0; qObj.isCorrect = false; } }
+      if (!qObj.isCorrect) qObj.needsAICheck = true;
+    }
+    else if (type === "DRAG_DROP" || type.includes("DRAG")) {
+      const studentWords = String(studentAnswerRaw || "").trim().split(/\s+/).map(w => normalizeAnswer(w)).filter(Boolean); const studentCombinedStr = studentWords.join("");
+      const possibleTargetWords = String(q.correctAnswer || "").split("|").flatMap(a => a.trim().split(/\s+/)).map(w => normalizeAnswer(w)).filter(Boolean); const targetCombinedStr = possibleTargetWords.join("");
+      let correctCount = 0; let totalTargetCount = possibleTargetWords.length;
+      if (possibleTargetWords.length === 1 && studentWords.length > 1) { if (studentCombinedStr === targetCombinedStr) { correctCount = 1; totalTargetCount = 1; } else { correctCount = 0; totalTargetCount = 1; } } else { studentWords.forEach((w, idx) => { if (possibleTargetWords[idx] && possibleTargetWords[idx] === w) { correctCount++; } }); }
+      if (totalTargetCount > 0 && correctCount > 0) { let calculatedScore = Math.min(questionPoints, (correctCount / totalTargetCount) * questionPoints); qObj.questionScore = Math.round(calculatedScore * 100) / 100; if (possibleTargetWords.length === 1 && studentWords.length > 1) { qObj.isCorrect = (studentCombinedStr === targetCombinedStr); } else { qObj.isCorrect = (correctCount === totalTargetCount && studentWords.length === totalTargetCount); } } else { qObj.questionScore = 0; qObj.isCorrect = false; }
+      if (!qObj.isCorrect) qObj.needsAICheck = true;
+    }
+    else { const possibleAnswers = String(q.correctAnswer || "").split("|").map(a => normalizeAnswer(a)); if (possibleAnswers.includes(cleanStudent)) { qObj.questionScore = questionPoints; qObj.isCorrect = true; } else { qObj.needsAICheck = true; } }
+    if (qObj.needsAICheck) { aiPendingList.push({ id: q.id, question: (q.title || "") + " " + (q.text || "") + " " + (q.speechText || ""), studentAnswer: studentAnswerRaw, correctAnswer: q.correctAnswer }); }
+    evaluatedQuestions.push(qObj);
+  });
+
+  let aiResultsMap = {};
+  if (aiPendingList.length > 0) {
+    if (submitBtn) { submitBtn.innerHTML = "🤖 Gemini AI កំពុងផ្ទៀងផ្ទាត់ចម្លើយ... "; }
+    try { aiResultsMap = await new Promise((resolve, reject) => { google.script.run.withSuccessHandler(function(results) { let resMap = {}; (results || []).forEach(r => { resMap[r.id] = r; }); resolve(resMap); }).withFailureHandler(reject).evaluateTextAnswersWithAI(aiPendingList); }); } catch (err) { console.error("AI Evaluation error:", err); }
+  }
+
+  let score = 0; let total = 0; const reviews = [];
+  evaluatedQuestions.forEach(function (item) {
+    const q = item.q; const questionPoints = item.questionPoints; total += questionPoints; let questionScore = item.questionScore; let isCorrect = item.isCorrect; let aiEvaluated = false; let aiReason = "";
+    if (item.needsAICheck) { if (aiResultsMap.hasOwnProperty(q.id)) { let aiRes = aiResultsMap[q.id]; aiEvaluated = true; aiReason = aiRes.reason || "បានពិនិត្យរួច"; let pct = Number(aiRes.scorePercent) || 0; questionScore = Math.round((pct / 100) * questionPoints * 100) / 100; isCorrect = (pct >= 80); } }
+    score += questionScore; reviews.push({ id: q.id, type: q.type, questionTitle: q.title, questionText: q.text, points: questionPoints, questionScore: Math.round(questionScore * 100) / 100, correct: isCorrect, studentAnswer: item.studentAnswerRaw, correctAnswer: q.correctAnswer, dataExtra: q.dataExtra, aiEvaluated: aiEvaluated, aiReason: aiReason });
+  });
+
+  examSubmitted = true; score = Math.round(score * 100) / 100; const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+  if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = "បញ្ជូនចម្លើយ"; }
+  showExamResult(score, total, percentage); showAnswersOnQuestions(reviews); window.scrollTo({ top: 0, behavior: "smooth" });
+  google.script.run.saveResult({ lesson: selectedLesson, level: selectedLevel, studentName: currentStudent, score: score, total: total, percentage: percentage });
+}
+
+function resetExamAndLogin() {
+  stopCurrentTTS();
+  const mediaContainer = document.getElementById("mediaContainer"); if(mediaContainer) mediaContainer.style.display = "none";
+  const videoWrapper1 = document.getElementById("videoWrapper1"); if(videoWrapper1) videoWrapper1.style.display = "none";
+  const videoWrapper2 = document.getElementById("videoWrapper2"); if(videoWrapper2) videoWrapper2.style.display = "none";
+  const lessonVideo1 = document.getElementById("lessonVideo1"); if(lessonVideo1) lessonVideo1.src = "";
+  const lessonVideo2 = document.getElementById("lessonVideo2"); if(lessonVideo2) lessonVideo2.src = "";
+  const lessonDataContainer = document.getElementById("lessonDataContainer"); if(lessonDataContainer) lessonDataContainer.style.display = "none";
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  examSubmitted = false; currentStudent = ""; questions = []; window.matchingLines = {}; window.matchingAnswers = {}; window.matchingOriginalMaps = {}; selectedMatchLeft = null;
+  const oldSummary = document.getElementById("examResultSummary"); if (oldSummary) oldSummary.remove(); document.getElementById("passwordInput").value = "";
+  document.getElementById("examSection").classList.add("hidden"); document.getElementById("loginSection").classList.remove("hidden"); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showExamResult(score, total, percentage) {
+  const oldSummary = document.getElementById("examResultSummary"); if (oldSummary) oldSummary.remove();
+  const summary = document.createElement("div"); summary.id = "examResultSummary"; summary.className = "result-box";
+  summary.innerHTML = `<h2>🏆 លទ្ធផលប្រឡង</h2><h3>${escapeHtml(currentStudent)}</h3><p>Lesson: ${escapeHtml(selectedLesson)} | Level: ${escapeHtml(selectedLevel)}</p><h2>${score} / ${total}</h2><h3>${percentage}%</h3>`;
+  const examSection = document.getElementById("examSection"); if (examSection) examSection.prepend(summary);
+}
+
+function showAnswersOnQuestions(reviews) {
+  reviews.forEach(function (r) {
+    const cards = document.querySelectorAll(".question-card"); 
+    const card = Array.from(cards).find(function (item) { return String(item.dataset.id) === String(r.id); }); 
+    if (!card) return;
+    
+    const oldResult = card.querySelector(".answer-result"); 
+    if (oldResult) oldResult.remove();
+    
+    let rawAns = String(r.studentAnswer || "").trim(); let studentDisplay = "";
+    if (rawAns === "" || rawAns === "[]" || rawAns === '["","",""]') { 
+      studentDisplay = "<i style='color:#ef4444;'>មិនបានឆ្លើយ</i>"; 
+    } else { 
+      try { 
+        let parsed = JSON.parse(rawAns); 
+        if (r.type === "MATCHING" && Array.isArray(parsed)) { 
+          studentDisplay = parsed.map(item => `<span style="display:inline-block; background:#e0e7ff; color:#3730a3; padding:2px 8px; margin:2px 4px; border-radius:6px; font-weight:600;">${escapeHtml(item.left)} ➔ ${escapeHtml(item.right)}</span>`).join(" "); 
+        } else if (Array.isArray(parsed)) { 
+          studentDisplay = parsed.filter(a => a !== "").map(item => `<span style="display:inline-block; background:#e0e7ff; color:#3730a3; padding:2px 8px; margin:2px 4px; border-radius:6px; font-weight:600;">${escapeHtml(item)}</span>`).join(" "); 
+        } else { 
+          studentDisplay = escapeHtml(String(parsed)); 
+        } 
+      } catch (e) { 
+        studentDisplay = escapeHtml(rawAns); 
+      } 
+      if (!studentDisplay) studentDisplay = "<i style='color:#ef4444;'>មិនបានឆ្លើយ</i>"; 
+    }
+    
+    let correctDisplay = "";
+    if (r.type === "MATCHING") { 
+      try { 
+        let parsedMap = typeof r.correctAnswer === "string" ? JSON.parse(r.correctAnswer) : (r.correctAnswer || {}); 
+        let dataExtra = {}; 
+        try { dataExtra = typeof r.dataExtra === "string" ? JSON.parse(r.dataExtra) : (r.dataExtra || {}); } catch(e) {} 
+        const leftList = dataExtra.left || []; const rightList = dataExtra.right || []; let pairs = []; 
+        Object.keys(parsedMap).forEach(key => { 
+          let leftVal = (!isNaN(key) && leftList[Number(key)] !== undefined) ? leftList[Number(key)] : key; 
+          let rightVal = (!isNaN(parsedMap[key]) && rightList[Number(parsedMap[key])] !== undefined) ? rightList[Number(parsedMap[key])] : parsedMap[key]; 
+          pairs.push(`${escapeHtml(leftVal)} ➔ ${escapeHtml(rightVal)}`); 
+        }); 
+        correctDisplay = pairs.map(p => `<span style="display:inline-block; background:#d1fae5; color:#065f46; padding:2px 8px; margin:2px 4px; border-radius:6px; font-weight:600;">${p}</span>`).join(" "); 
+      } catch (e) { correctDisplay = escapeHtml(r.correctAnswer || "-"); } 
+    } else if (r.type === "DRAG_ANSWER" || r.type === "DRAG_DROP" || String(r.type).includes("DRAG")) { 
+      let rawCorrect = String(r.correctAnswer || "").trim(); 
+      let parts = rawCorrect.includes("|") ? rawCorrect.split("|") : rawCorrect.split(/\s+/); 
+      correctDisplay = parts.filter(Boolean).map(p => `<span style="display:inline-block; background:#d1fae5; color:#065f46; padding:2px 8px; margin:2px 4px; border-radius:6px; font-weight:600;">${escapeHtml(p.trim())}</span>`).join(" "); 
+    } else { 
+      correctDisplay = escapeHtml(r.correctAnswer || "-"); 
+    }
+    
+    const resultDiv = document.createElement("div"); 
+    resultDiv.className = "answer-result"; 
+    resultDiv.style.padding = "12px 16px"; 
+    resultDiv.style.marginTop = "12px"; 
+    resultDiv.style.borderRadius = "10px"; 
+    resultDiv.style.fontSize = "1rem";
+    
+    const roundedScore = Math.round(r.questionScore * 100) / 100;
+    if (roundedScore === r.points) { 
+      resultDiv.style.backgroundColor = "#ecfdf5"; resultDiv.style.border = "1.5px solid #10b981"; 
+    } else if (roundedScore > 0) { 
+      resultDiv.style.backgroundColor = "#fefce8"; resultDiv.style.border = "1.5px solid #facc15"; 
+    } else { 
+      resultDiv.style.backgroundColor = "#fef2f2"; resultDiv.style.border = "1.5px solid #ef4444"; 
+    }
+    
+    let aiBadgeHtml = ""; 
+    if (r.aiEvaluated) { 
+      aiBadgeHtml = `<div style="margin-top:6px; padding:6px 10px; background:#e0e7ff; color:#3730a3; border-radius:6px; font-size:0.9rem;">🤖 <strong>កែដោយ Gemini AI៖</strong> ${escapeHtml(r.aiReason || "បានផ្ទៀងផ្ទាត់")}</div>`; 
+    } else { 
+      if (roundedScore === r.points) {
+        aiBadgeHtml = `<div style="margin-top:6px; padding:4px 8px; background:#f1f5f9; color:#475569; border-radius:6px; font-size:0.85rem;">⚡ <strong>កែដោយប្រព័ន្ធ៖</strong> ចម្លើយត្រូវតាមគំរូ 100%</div>`; 
+      } else {
+        aiBadgeHtml = `<div style="margin-top:6px; padding:4px 8px; background:#fef2f2; color:#ef4444; border-radius:6px; font-size:0.85rem;">⚡ <strong>កែដោយប្រព័ន្ធ៖</strong> ចម្លើយមិនត្រឹមត្រូវ</div>`; 
+      }
+    }
+    
+    resultDiv.innerHTML = `<div style="margin-bottom: 4px; color: #1e293b;"><strong>📝 ចម្លើយសិស្ស:</strong> <span style="color: #4338ca; font-weight: bold;">${studentDisplay}</span></div><div style="margin-bottom: 6px; color: #1e293b;"><strong>✅ ចម្លើយត្រឹមត្រូវ:</strong> <span style="color: #059669; font-weight: bold;">${correctDisplay}</span></div><div style="font-weight: bold; color: ${roundedScore === r.points ? '#047857' : (roundedScore > 0 ? '#ca8a04' : '#b91c1c')}; display: flex; align-items: center; gap: 6px;"><span>${roundedScore === r.points ? "✅ ត្រឹមត្រូវ" : (roundedScore > 0 ? "⚠️ ត្រឹមត្រូវផ្នែកខ្លះ" : "❌ មិនត្រឹមត្រូវ")}</span><span>(+${roundedScore} / ${r.points} ពិន្ទុ)</span></div>${aiBadgeHtml}`;
+    
+    card.appendChild(resultDiv);
+  });
+}
+
+// =========================================================================
+// ប្រព័ន្ធសម្លេងអាន (Hybrid TTS: Server-Side Google TTS + Web Speech API)
+// ដោះស្រាយបញ្ហា៖
+// 1. Browser គ្មានសម្លេងខ្មែរ (km-KH) -> ទាញ MP3 ពី Code.gs មកចាក់ផ្ទាល់
+// 2. កាត់បន្ថយបញ្ហាសញ្ញា quote ដាច់ក្នុង onclick ដោយប្រើ data-tts-text
+// 3. ការពារ iOS/Mobile Autoplay Block ដោយប្រើ Shared Audio Element
+// 4. ការពារការចុច <label> លោតសម្លេង ២ ដងផ្ទួនគ្នា
+// =========================================================================
+
+let speechVoices = [];
+function loadSpeechVoices() {
+  if (!("speechSynthesis" in window)) return;
+  speechVoices = window.speechSynthesis.getVoices() || [];
+}
+if ("speechSynthesis" in window) {
+  loadSpeechVoices();
+  window.speechSynthesis.onvoiceschanged = loadSpeechVoices;
+}
+
+const ttsAudioCache = new Map();
+const sharedTtsAudio = new Audio();
+sharedTtsAudio.preload = "auto";
+let activeTtsRequestId = 0;
+
+// ឯកសារសម្លេងស្ងាត់ខ្លីបំផុត (Silent WAV) សម្រាប់ Unlock Audio លើ iOS/Safari ពេលចុចភ្លាម
+const SILENT_AUDIO_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+function stopCurrentTTS() {
+  activeTtsRequestId++;
+  try {
+    sharedTtsAudio.pause();
+    sharedTtsAudio.onended = null;
+    sharedTtsAudio.onerror = null;
+  } catch (e) {}
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+function detectLanguageCode(langInput, fallbackText = "") {
+  const textStr = String(fallbackText || "");
+  // បើអត្ថបទមានតួអក្សរខ្មែរ ត្រូវប្រើភាសាខ្មែរជានិច្ច (ព្រោះសម្លេងអង់គ្លេសមិនអាចអានអក្សរខ្មែរបានទេ)
+  if (/[\u1780-\u17FF]/.test(textStr)) return "km-KH";
+  if (/[\u4e00-\u9fa5]/.test(textStr)) return "zh-CN";
+
+  if (!langInput) {
+    if (/[a-zA-Z]/.test(textStr)) return "en-US";
+    return "km-KH";
+  }
+
+  let l = String(langInput).trim().toLowerCase();
+  if (l.startsWith("km") || l.startsWith("kh") || l.includes("khmer") || l.includes("ខ្មែរ")) return "km-KH";
+  if (l.startsWith("zh") || l.includes("chinese") || l.includes("ចិន")) return "zh-CN";
+  if (l.startsWith("en") || l.includes("english") || l.includes("អង់គ្លេស")) return "en-US";
+  return langInput;
+}
+
+function findBrowserVoice(targetLang) {
+  if (!("speechSynthesis" in window)) return null;
+  if (speechVoices.length === 0) loadSpeechVoices();
+  const normalizedTarget = String(targetLang || "").toLowerCase().replace("_", "-");
+  const baseLang = normalizedTarget.split("-")[0];
+
+  // រក voice ដែលត្រូវគ្នាពេញលេញ (ឧ. km-kh ឬ km_KH)
+  let match = speechVoices.find(v => v.lang && v.lang.toLowerCase().replace("_", "-") === normalizedTarget);
+  if (match) return match;
+
+  // រក voice ដែលមានកូដភាសាដូចគ្នា (ឧ. km ឬ en-GB)
+  return speechVoices.find(v => v.lang && v.lang.toLowerCase().replace("_", "-").startsWith(baseLang + "-") || (v.lang && v.lang.toLowerCase() === baseLang)) || null;
+}
+
+function speakWithBrowserTTS(text, targetLang) {
+  if (!("speechSynthesis" in window)) return false;
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(String(text).trim());
+    utterance.lang = targetLang;
+    utterance.rate = 0.9;
+    const voice = findBrowserVoice(targetLang);
+    if (voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
+    return true;
+  } catch (e) {
+    console.error("Browser TTS error:", e);
+    return false;
+  }
+}
+
+function playAudioChunksSequentially(chunks, requestId, onDone) {
+  if (!Array.isArray(chunks) || chunks.length === 0) {
+    if (onDone) onDone();
+    return;
+  }
+  let idx = 0;
+
+  function playNext() {
+    if (requestId !== activeTtsRequestId) return; // ត្រូវបានឈប់ដោយការចុចថ្មី
+    if (idx >= chunks.length) {
+      if (onDone) onDone();
+      return;
+    }
+    sharedTtsAudio.src = "data:audio/mp3;base64," + chunks[idx];
+    idx++;
+    sharedTtsAudio.onended = playNext;
+    sharedTtsAudio.onerror = function() {
+      playNext();
+    };
+    const playPromise = sharedTtsAudio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function(err) {
+        console.warn("Audio playback blocked or failed:", err);
+        if (onDone) onDone();
+      });
+    }
+  }
+
+  playNext();
+}
+
+function setButtonLoadingState(btnEl, isLoading) {
+  if (!btnEl || btnEl.tagName !== "BUTTON") return;
+  if (isLoading) {
+    if (!btnEl.dataset.originalHtml) btnEl.dataset.originalHtml = btnEl.innerHTML;
+    btnEl.classList.add("tts-loading");
+    btnEl.innerHTML = "⏳ កំពុងបង្កើតសម្លេង...";
+  } else {
+    btnEl.classList.remove("tts-loading");
+    if (btnEl.dataset.originalHtml) {
+      btnEl.innerHTML = btnEl.dataset.originalHtml;
+    }
+  }
+}
+
+function speakFromElement(el) {
+  if (!el) return;
+  const text = el.dataset.ttsText || "";
+  const lang = el.dataset.ttsLang || "km-KH";
+  speakText(text, lang, el);
+}
+
+function speakFromLabel(event, labelEl) {
+  // ការពារមិនឱ្យ <label> បង្កើត event click ២ ដងជាប់គ្នា (ម្តងលើ label និងម្តងលើ input)
+  if (event && event.target && event.target.tagName === "INPUT") return;
+  speakFromElement(labelEl);
+}
+
+function speakText(text, lang = "km-KH", triggerEl = null) {
+  const cleanText = String(text || "").trim();
+  if (!cleanText) return;
+
+  stopCurrentTTS();
+  const requestId = activeTtsRequestId;
+  const targetLang = detectLanguageCode(lang, cleanText);
+  const isKhmer = targetLang.toLowerCase().startsWith("km");
+
+  // សម្រាប់ភាសាក្រៅពីខ្មែរ (ឧ. អង់គ្លេស/ចិន)៖ បើ Browser មានសម្លេងស្រាប់ ឱ្យអានភ្លាមៗ
+  if (!isKhmer) {
+    const nativeVoice = findBrowserVoice(targetLang);
+    if (nativeVoice) {
+      speakWithBrowserTTS(cleanText, targetLang);
+      return;
+    }
+  }
+
+  // សម្រាប់ភាសាខ្មែរ (ឬភាសាដែល Browser គ្មានសម្លេង)៖ ប្រើ Server-Side Google TTS (Code.gs)
+  const cacheKey = targetLang + "::" + cleanText;
+  if (ttsAudioCache.has(cacheKey)) {
+    playAudioChunksSequentially(ttsAudioCache.get(cacheKey), requestId);
+    return;
+  }
+
+  // Unlock Audio element ភ្លាមៗក្នុង user click gesture (ការពារ iOS/Safari block)
+  try {
+    sharedTtsAudio.src = SILENT_AUDIO_URI;
+    const unlockPromise = sharedTtsAudio.play();
+    if (unlockPromise && typeof unlockPromise.catch === "function") {
+      unlockPromise.catch(function() {});
+    }
+  } catch (e) {}
+
+  setButtonLoadingState(triggerEl, true);
+
+  google.script.run
+    .withSuccessHandler(function(res) {
+      setButtonLoadingState(triggerEl, false);
+      if (requestId !== activeTtsRequestId) return;
+
+      if (res && res.success && Array.isArray(res.audioChunks) && res.audioChunks.length > 0) {
+        ttsAudioCache.set(cacheKey, res.audioChunks);
+        playAudioChunksSequentially(res.audioChunks, requestId);
+      } else {
+        // បើ Server TTS មានបញ្ហា សាកល្បង Browser TTS ជាជម្រើសចុងក្រោយ
+        speakWithBrowserTTS(cleanText, targetLang);
+      }
+    })
+    .withFailureHandler(function(err) {
+      setButtonLoadingState(triggerEl, false);
+      console.error("Server TTS error:", err);
+      if (requestId !== activeTtsRequestId) return;
+      speakWithBrowserTTS(cleanText, targetLang);
+    })
+    .getTTSAudio(cleanText, targetLang);
+}
+
+function escapeHtml(value) { return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"); }
+function escapeAttribute(value) { return String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#039;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+window.audioCtx = null;
+function playSound(type) { try { if (!window.audioCtx) { window.audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } if (window.audioCtx.state === 'suspended') window.audioCtx.resume(); const oscillator = window.audioCtx.createOscillator(); const gainNode = window.audioCtx.createGain(); oscillator.connect(gainNode); gainNode.connect(window.audioCtx.destination); if (type === 'hover') { oscillator.type = 'sine'; oscillator.frequency.setValueAtTime(600, window.audioCtx.currentTime); gainNode.gain.setValueAtTime(0.02, window.audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, window.audioCtx.currentTime + 0.05); oscillator.start(); oscillator.stop(window.audioCtx.currentTime + 0.05); } else if (type === 'click') { oscillator.type = 'sine'; oscillator.frequency.setValueAtTime(1000, window.audioCtx.currentTime); oscillator.frequency.exponentialRampToValueAtTime(200, window.audioCtx.currentTime + 0.1); gainNode.gain.setValueAtTime(0.08, window.audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, window.audioCtx.currentTime + 0.1); oscillator.start(); oscillator.stop(window.audioCtx.currentTime + 0.1); } } catch(e) { console.log("Audio not supported"); } }
+function attachSoundEffects() { const interactables = document.querySelectorAll('button, .primary-btn, .submit-btn, .tts-btn, .match-item, .option, .draggable-word'); interactables.forEach(el => { if (!el.dataset.hasSound) { el.dataset.hasSound = "true"; el.addEventListener('mouseenter', () => playSound('hover')); el.addEventListener('mousedown', () => playSound('click')); } }); }
+</script>
+</body>
+</html>

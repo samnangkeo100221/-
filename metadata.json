@@ -1,0 +1,8 @@
+{
+  "name": "Core Learn Studio — កម្មវិធីសិក្សា និងប្រឡងឆ្លាតវៃ",
+  "description": "កម្មវិធីសិក្សា វីដេអូ YouTube/TikTok/Facebook ស្លាយមេរៀន សម្ភារៈឧបទេស វិញ្ញាសាប្រឡងគណិតវិទ្យា និងអង់គ្លេស ជាមួយក្ដាររូបមន្ត AI និងផ្ទាំងរបាយការណ៍។",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
